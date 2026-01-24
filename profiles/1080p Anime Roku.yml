@@ -1,0 +1,250 @@
+name: 1080p Anime Roku
+description: 'Anime-optimized profile for Roku direct play with storage efficiency.
+
+  - Prefers quality x265/HEVC encodes (anime compresses exceptionally well)
+
+  - Tiered release groups based on SeaDex quality rankings
+
+  - Audio formats compatible with Roku (DD/DD+/AAC preferred, FLAC/Opus neutral)
+
+  - Dual audio neutral (adjust score if you prefer dual audio)
+
+  - Fallbacks: 1080p BD > 1080p WEB > 720p > 480p'
+tags:
+- 1080p
+- Anime
+- Efficient Focused
+- h265
+- x265
+- Roku
+upgradesAllowed: true
+minCustomFormatScore: 10000
+upgradeUntilScore: 500000
+minScoreIncrement: 1
+
+custom_formats:
+# === Anime Bluray Tiers (SeaDex-based) ===
+# Tier 1: Top muxers (LYS1TH3A, MTBB, OZR, sam, SCY, smol, Vodes)
+- name: Anime Bluray Tier 1
+  score: 350000
+# Tier 2: High quality muxers
+- name: Anime Bluray Tier 2
+  score: 340000
+# Tier 3: Good quality muxers
+- name: Anime Bluray Tier 3
+  score: 330000
+# Tier 4: Decent muxers
+- name: Anime Bluray Tier 4
+  score: 320000
+# Tier 5: Acceptable muxers
+- name: Anime Bluray Tier 5
+  score: 310000
+
+# === Anime WEB Tiers ===
+# Tier 1: SubsPlease and top simulcast groups
+- name: Anime WEB-DL Tier 1
+  score: 280000
+# Tier 2: Other acceptable WEB sources
+- name: Anime WEB-DL Tier 2
+  score: 270000
+
+# === Resolution/Source Scoring ===
+- name: 1080p Bluray HEVC Tier 1
+  score: 300000
+- name: 1080p WEB-DL HEVC Tier 1
+  score: 290000
+- name: 1080p WEB-DL (h264)
+  score: 250000
+- name: 720p WEB-DL
+  score: 200000
+- name: 720p Bluray
+  score: 180000
+- name: 720p WEBRip
+  score: 180000
+- name: 480p WEB-DL
+  score: 100000
+- name: 480p Bluray
+  score: 100000
+
+# === Quality Tiers (Fallback) ===
+- name: 720p Quality Tier 1
+  score: 85000
+- name: 720p Quality Tier 2
+  score: 84000
+- name: 720p Quality Tier 3
+  score: 83000
+- name: 720p Quality Tier 4
+  score: 82000
+- name: 720p Quality Tier 5
+  score: 81000
+- name: 720p Quality Tier 6
+  score: 80000
+- name: 480p Quality Tier 1
+  score: 23000
+- name: 480p Quality Tier 2
+  score: 22000
+- name: 480p Quality Tier 3
+  score: 21000
+- name: 480p Quality Tier 4
+  score: 20000
+
+# === Anime-Specific Preferences ===
+# Dual audio - neutral by default, increase if you prefer dual audio
+- name: Anime Dual Audio
+  score: 0
+# Uncensored - slight preference
+- name: Uncensored
+  score: 1000
+# 10-bit - neutral (most good anime releases are 10-bit anyway)
+- name: 10bit
+  score: 0
+
+# === Version Handling ===
+- name: v4
+  score: 4
+- name: v3
+  score: 3
+- name: v2
+  score: 2
+- name: v1
+  score: 1
+- name: v0
+  score: -51
+
+# === Streaming Sources ===
+- name: CR
+  score: 2000
+- name: HIDIVE
+  score: 2000
+- name: Funi
+  score: 1500
+- name: AMZN
+  score: 1000
+- name: NF
+  score: 1000
+- name: DSNP
+  score: 500
+
+# === Audio Formats (Roku-optimized) ===
+# Roku-compatible formats get positive scores
+- name: Dolby Digital +
+  score: 600
+- name: Dolby Atmos
+  score: 400
+- name: Dolby Digital
+  score: 400
+- name: DTS
+  score: 300
+- name: AAC
+  score: 200
+# Formats requiring Roku transcoding - neutralized
+- name: FLAC
+  score: 0
+- name: DTS-HD HRA
+  score: 0
+- name: Opus
+  score: 0
+
+# === Repack/Proper Bonuses ===
+- name: Repack3
+  score: 8
+- name: Repack2
+  score: 7
+- name: Repack1
+  score: 6
+
+# === Blocked Formats (-999999) ===
+# Anime-specific blocks
+- name: Anime Raws
+  score: -999999
+- name: Anime LQ Groups
+  score: -999999
+- name: Dubs Only
+  score: -999999
+
+# Codec blocks
+- name: AV1
+  score: -999999
+- name: VP9
+  score: -999999
+- name: VVC
+  score: -999999
+- name: Xvid
+  score: -999999
+
+# Quality blocks
+- name: Remux
+  score: -999999
+- name: Full Disc
+  score: -999999
+- name: Lossless Audio
+  score: -999999
+
+# General blocks
+- name: Banned Groups (Efficient)
+  score: -999999
+- name: Banned WEBRip (Efficient)
+  score: -999999
+- name: No-RlsGroup
+  score: -999999
+- name: BCORE
+  score: -999999
+- name: Dolby Vision (Without Fallback)
+  score: -999999
+- name: x265 (Efficient)
+  score: -999999
+- name: h265 (Efficient)
+  score: -999999
+- name: Upscaled
+  score: -999999
+
+# === Sonarr-specific (Anime is TV) ===
+custom_formats_sonarr:
+- name: Season Pack
+  score: 10
+- name: Remux (Source)
+  score: -999999
+- name: TV Extras
+  score: -999999
+
+# === Quality Tiers ===
+qualities:
+- id: -1
+  name: 1080p Anime
+  description: Roku-optimized anime releases. Prefers quality x265 HEVC from trusted groups.
+  qualities:
+  - id: 10
+    name: Bluray-1080p
+  - id: 9
+    name: WEBDL-1080p
+  - id: 11
+    name: WEBRip-1080p
+- id: -2
+  name: 720p Anime
+  description: Fallback to 720p when 1080p cannot be found.
+  qualities:
+  - id: 13
+    name: Bluray-720p
+  - id: 14
+    name: WEBDL-720p
+  - id: 15
+    name: WEBRip-720p
+- id: -3
+  name: 480p Anime
+  description: Standard Definition Fallbacks for older anime
+  qualities:
+  - id: 17
+    name: Bluray-576p
+  - id: 18
+    name: Bluray-480p
+  - id: 19
+    name: WEBDL-480p
+  - id: 22
+    name: DVD
+
+upgrade_until:
+  id: -1
+  name: 1080p Anime
+  description: Roku-optimized anime releases. Prefers quality x265 HEVC from trusted groups.
+
+language: any
