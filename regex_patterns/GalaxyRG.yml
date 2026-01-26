@@ -1,0 +1,7 @@
+name: GalaxyRG
+pattern: (?<=^|[\s.-])GalaxyRG\b
+description: ''
+tags:
+- Release Group
+- Bluray
+tests: []

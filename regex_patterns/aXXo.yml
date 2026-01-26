@@ -1,0 +1,7 @@
+name: aXXo
+pattern: (?<=^|[\s.-])aXXo\b
+description: ''
+tags:
+- Release Group
+- DVD
+tests: []
